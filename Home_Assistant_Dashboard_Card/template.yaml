@@ -1,0 +1,269 @@
+type: picture-elements
+image: /api/image/serve/4be5e89014609453ae91b5b482664458/512x512
+elements:
+  - type: custom:hui-element
+    card_type: weather-forecast
+    entity: weather.forecast_home
+    show_current: true
+    show_forecast: true
+    forecast_type: daily
+    style:
+      right: 1%
+      top: 1%
+      width: 70%
+      height: auto
+      transform: scale(0.4)
+      transform-origin: top right
+  - type: state-label
+    entity: sensor.biotec_l_buffer_tank_temparature_up
+    style:
+      top: 45%
+      left: 49%
+      color: blue
+      font-weight: bold
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+  - type: conditional
+    elements:
+      - type: image
+        image: /api/image/serve/9b5f20c29a78821f4c04fcf459e43114/512x512
+        entity: sensor.biotec_l_glow
+        style:
+          left: 11%
+          top: 80.1%
+          width: 12%
+          height: auto
+    conditions:
+      - condition: state
+        entity: sensor.biotec_l_glow
+        state: "1"
+  - type: state-label
+    style:
+      left: 49%
+      top: 84%
+      color: blue
+      font-weight: bold
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+    entity: sensor.biotec_l_buffer_tank_temparature_down
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.biotec_l_fan
+        state_not: "0"
+    elements:
+      - type: image
+        style:
+          left: 11%
+          top: 34%
+          width: 11%
+          height: auto
+        image: /local/centrometal/fan.gif
+        camera_view: live
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.biotec_l_fan
+        state: "0"
+    elements:
+      - type: image
+        style:
+          left: 11%
+          top: 34%
+          width: 11%
+          height: auto
+        image: /api/image/serve/93fe65792e75c1feeef2a17f3ff2e617/512x512
+        camera_view: auto
+  - type: state-label
+    entity: sensor.biotec_l_firebox_temperature
+    style:
+      left: 10%
+      top: 93%
+      color: black
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+  - type: state-label
+    style:
+      left: 13%
+      top: 66.5%
+      color: black
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_air_flow_engine_secondary
+  - type: state-label
+    style:
+      left: 14%
+      top: 55.5%
+      color: black
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_air_flow_engine_primary
+  - type: image
+    style:
+      left: 11.2%
+      top: 11%
+      width: 22.5%
+      height: auto
+    image: /local/centrometal/upperBoiler.png
+  - type: image
+    style:
+      left: 14.5%
+      top: 10%
+      width: 4.5%
+      height: auto
+    image: /local/centrometal/senzor_vodoravni.png
+  - type: image
+    style:
+      left: 8.2%
+      top: 10%
+      width: 4.5%
+      height: auto
+    image: /local/centrometal/senzor_vodoravni_2.png
+  - type: state-label
+    style:
+      left: 4.5%
+      top: 4.5%
+      color: white
+      font-size: clamp(5px, 2vw, 11px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_flue_gas
+  - type: state-label
+    style:
+      left: 20%
+      top: 4.5%
+      color: white
+      font-size: clamp(5px, 2vw, 11px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_lambda_sensor
+  - type: state-label
+    style:
+      left: 12%
+      top: 18.2%
+      color: black
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_boiler_temperature
+  - type: image
+    style:
+      left: 72%
+      top: 70%
+      width: 25%
+      height: auto
+      transform: translate(-50%, -50%)
+    image: /local/centrometal/dhw_part.png
+  - type: state-label
+    style:
+      left: 77.4%
+      top: 56%
+      color: blue
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_domestic_hot_water
+  - type: image
+    style:
+      left: 50%
+      top: 10%
+      width: 7px
+      height: 30px
+    image: /local/centrometal/vanjska.png
+  - type: state-label
+    style:
+      left: 44%
+      top: 7.7%
+      color: white
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_outdoor_temperature
+  - type: state-label
+    style:
+      left: 94%
+      top: 81%
+      color: white
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_boiler_state
+  - type: conditional
+    conditions:
+      - condition: or
+        conditions:
+          - condition: state
+            entity: sensor.biotec_l_boiler_state
+            state: D4-1
+          - condition: state
+            entity: sensor.biotec_l_boiler_state
+            state: D4-2
+          - condition: state
+            entity: sensor.biotec_l_boiler_state
+            state: D4-3
+          - condition: state
+            entity: sensor.biotec_l_boiler_state
+            state: D4-4
+    elements:
+      - type: image
+        style:
+          left: 94%
+          top: 91%
+          width: 20px
+          height: 30px
+        image: /local/centrometal/playradi.gif
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.biotec_l_boiler_pump
+        state: "1"
+    elements:
+      - type: image
+        style:
+          left: 28.2%
+          top: 88.1%
+          width: 30px
+          height: 30px
+        image: /local/centrometal/pumpaokrece.gif
+  - type: state-label
+    style:
+      left: 28.5%
+      top: 78%
+      color: white
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.biotec_l_mixer_temperature
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.biotec_l_boiler_state
+        state: GLW2
+    elements:
+      - type: image
+        style:
+          left: 94%
+          top: 91%
+          width: 5%
+          height: auto
+        image: /local/centrometal/pauza.png
+  - type: image
+    style:
+      left: 30%
+      top: 83%
+      width: 4%
+      height: auto
+      transform: rotate(-90deg)
+    image: /local/centrometal/senzor_vodoravni.png
+  - type: state-label
+    style:
+      left: 28.5%
+      top: 35%
+      color: white
+      font-size: clamp(11px, 2vw, 13px)
+      transform: translate(-50%, -50%)
+      font-weight: bold
+    entity: sensor.manometer_pressure

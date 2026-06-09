@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Centrometal WiFiBox Setup Preview</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1016;--panel:#141b23;--line:#2d3947;--text:#f4f7fb;--muted:#9fb0c2;--blue:#1ea7d8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+    main{max-width:760px;margin:0 auto;padding:24px}
+    h1{margin:0 0 6px;font-size:30px}
+    .sub{color:var(--muted);margin-bottom:20px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center}
+    .row{display:contents}
+    label{color:#c7d5e5}
+    input{width:100%;padding:10px 12px;border:1px solid #3a4b5e;border-radius:7px;background:#0d131a;color:var(--text);font-size:16px}
+    .input-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .scan-select{grid-column:2;display:grid;gap:7px;margin-top:-4px}
+    select{width:100%;padding:10px 12px;border:1px solid #3a4b5e;border-radius:7px;background:#0d131a;color:var(--text);font-size:16px}
+    .scan-meta{color:var(--muted);font-size:13px}
+    .hint{grid-column:2;color:var(--muted);font-size:13px;margin-top:-8px}
+    .test-msg{border-left:4px solid #18bd6f;padding:10px 12px;background:#101923;margin-top:14px}
+    .actions{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:24px;margin-bottom:34px}
+    .actions .primary{justify-self:start;min-width:190px}
+    .nav-actions{grid-column:2;display:flex;gap:10px;justify-content:center}
+    button,a{background:#1d2a36;color:var(--text);border:1px solid #35485c;border-radius:7px;padding:10px 14px;text-decoration:none;font-size:15px;cursor:pointer;text-align:center}
+    button.primary{background:var(--blue);border-color:var(--blue);color:#001018}
+    @media(max-width:640px){
+      main{padding:16px}
+      .grid{grid-template-columns:1fr}
+      .hint,.scan-select{grid-column:1}
+      .row{display:block;margin-bottom:12px}
+      label{display:block;margin-bottom:6px}
+      .input-action{grid-template-columns:1fr}
+      .actions{grid-template-columns:1fr;margin-bottom:24px}
+      .actions .primary,.nav-actions{grid-column:1;justify-self:stretch}
+      .nav-actions{display:grid;grid-template-columns:1fr}
+      .actions button,.input-action button{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WiFiBox Setup</h1>
+    <div class="sub">Connect the ESP to your WiFi and MQTT broker.</div>
+
+    <div class="panel">
+      <b>Setup AP:</b> Centrometal-WiFiBox-Setup<br>
+      <b>Address:</b> 192.168.4.1
+    </div>
+
+    <form>
+      <div class="panel">
+        <h2>WiFi</h2>
+        <div class="grid">
+          <div class="row">
+            <label for="wifi_ssid">WiFi SSID</label>
+            <div class="input-action">
+              <input id="wifi_ssid" name="wifi_ssid" required maxlength="63" value="Home-WiFi">
+              <button type="button">Scan WiFi</button>
+            </div>
+          </div>
+          <div class="scan-select">
+            <select id="wifi_networks">
+              <option value="">Select scanned WiFi network...</option>
+            </select>
+            <div class="scan-meta" id="scan_status">Press Scan WiFi to refresh the list.</div>
+          </div>
+          <div class="row">
+            <label for="wifi_pass">WiFi password</label>
+            <input id="wifi_pass" name="wifi_pass" type="password" maxlength="63" autocomplete="new-password">
+          </div>
+          <div class="hint">Enter the WiFi password.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>MQTT</h2>
+        <div class="grid">
+          <div class="row">
+            <label for="mqtt_host">MQTT host</label>
+            <input id="mqtt_host" name="mqtt_host" required maxlength="63" value="192.168.1.10">
+          </div>
+          <div class="row">
+            <label for="mqtt_port">MQTT port</label>
+            <input id="mqtt_port" name="mqtt_port" type="number" min="1" max="65535" required value="1883">
+          </div>
+          <div class="row">
+            <label for="mqtt_user">MQTT user</label>
+            <input id="mqtt_user" name="mqtt_user" maxlength="47">
+          </div>
+          <div class="row">
+            <label for="mqtt_pass">MQTT password</label>
+            <input id="mqtt_pass" name="mqtt_pass" type="password" maxlength="63" autocomplete="new-password">
+          </div>
+          <div class="hint">Enter the MQTT password if your broker requires one.</div>
+        </div>
+        <div class="test-msg">WiFi and MQTT login OK. IP 192.168.1.50, RSSI -52 dBm</div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="button">Save and reboot</button>
+        <div class="nav-actions"><button type="button">Test WiFi/MQTT</button></div>
+      </div>
+    </form>
+  </main>
+  <script>
+    const networks = [
+      {ssid:"Home-WiFi", rssi:-52, secure:true},
+      {ssid:"Garage-IoT", rssi:-68, secure:true},
+      {ssid:"Guest-Network", rssi:-73, secure:false},
+      {ssid:"Neighbour-2G", rssi:-81, secure:true},
+      {ssid:"Workshop", rssi:-62, secure:true},
+      {ssid:"Long SSID Name For Mobile Layout Test", rssi:-76, secure:true}
+    ];
+    const ssid = document.getElementById("wifi_ssid");
+    const select = document.getElementById("wifi_networks");
+    const status = document.getElementById("scan_status");
+    function scanPreview(){
+      select.innerHTML = '<option value="">Select scanned WiFi network...</option>';
+      networks.forEach(n => {
+        const opt = document.createElement("option");
+        opt.value = n.ssid;
+        opt.textContent = `${n.ssid} (${n.rssi} dBm, ${n.secure ? "locked" : "open"})`;
+        select.appendChild(opt);
+      });
+      status.textContent = `${networks.length} networks found. Choose one from the dropdown.`;
+    }
+    document.querySelector(".input-action button").onclick = scanPreview;
+    select.onchange = () => {
+      if (!select.value) return;
+      ssid.value = select.value;
+      status.textContent = `SSID selected: ${select.value}`;
+    };
+  </script>
+</body>
+</html>

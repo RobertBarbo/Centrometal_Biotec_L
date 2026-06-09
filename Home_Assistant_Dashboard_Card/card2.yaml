@@ -1,0 +1,32 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Commands
+    show_header_toggle: false
+    entities:
+      - entity: switch.centrometal_biotec_l_pwr_129_2nd_heating_circuit
+        name: 2nd heating circuit
+      - entity: number.centrometal_biotec_l_boiler_temperature_setpoint
+        name: Boiler Temp. Setpoint
+      - entity: number.centrometal_biotec_l_buffer_min_temperature_setpoint
+        name: Buffer Min Temperature Setpoint
+      - entity: number.centrometal_biotec_l_circuit_2_day_room_temperature_setpoint
+        name: Day Room Temperature
+      - entity: number.centrometal_biotec_l_circuit_2_night_room_temperature_setpoint
+        name: Night Room Temperature
+      - entity: number.centrometal_biotec_l_dhw_temperature_setpoint
+        name:
+          type: entity
+  - type: entities
+    title: Diagnostics
+    entities:
+      - entity: sensor.centrometal_biotec_l_ip_address_2
+        name: IP Address
+      - entity: sensor.centrometal_biotec_l_wifi_ssid_2
+        name: WiFi SSID
+      - entity: sensor.centrometal_biotec_l_wifi_signal_rssi_2
+        name: WiFi Signal (RSSI)
+      - entity: sensor.centrometal_biotec_l_uptime_2
+        name: Uptime
+      - entity: button.centrometal_biotec_l_restart_esp32_2
+        name: Reboot

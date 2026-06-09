@@ -1,0 +1,973 @@
+type: picture-elements
+image: /local/centrometal/biotecL-template.png
+elements:
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: binary_sensor.centrometal_biotec_l_wifibox_online
+        state: "on"
+    elements:
+      - type: icon
+        icon: mdi:circle
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        style:
+          top: 3.5%
+          left: 98%
+          transform: translate(-50%, -50%)
+          "--mdc-icon-size": 10px
+          color: "#00c853"
+          filter: drop-shadow(0 0 4px rgba(0, 200, 83, 0.8))
+          z-index: 10
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: binary_sensor.centrometal_biotec_l_wifibox_online
+        state_not: "on"
+    elements:
+      - type: icon
+        icon: mdi:circle
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        style:
+          top: 3.5%
+          left: 98%
+          transform: translate(-50%, -50%)
+          "--mdc-icon-size": 10px
+          color: "#ff1744"
+          animation: wifibox-offline-blink 1s ease-in-out infinite
+          filter: drop-shadow(0 0 4px rgba(255, 23, 68, 0.8))
+          z-index: 10
+        card_mod:
+          style: |
+            ha-icon {
+              animation: wifibox-offline-blink 1s ease-in-out infinite;
+            }
+            @keyframes wifibox-offline-blink {
+              0%, 100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.95));
+              }
+              50% {
+                opacity: 0.25;
+                filter: drop-shadow(0 0 1px rgba(255, 23, 68, 0.25));
+              }
+            }
+  - type: custom:hui-element
+    card_type: weather-forecast
+    entity: weather.forecast_home
+    show_current: false
+    show_forecast: true
+    forecast_type: daily
+    forecast_slots: 3
+    card_mod:
+      style: |
+        ha-card {
+          background: rgba(8, 14, 20, 0.34) !important;
+          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          box-shadow: none !important;
+          backdrop-filter: blur(2px);
+          min-width: 0 !important;
+          overflow: visible !important;
+          transform-origin: top right;
+        }
+        @media (max-width: 600px) {
+          ha-card {
+            transform: scale(0.7);
+            margin-top: 45px;
+            right: 19%;
+            width: 115% !important;
+          }
+        }
+    style:
+      left: 78%
+      top: 22%
+      width: 50%
+      transform: translate(-50%, -50%) scale(0.7)
+      z-index: 9
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_up
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_up
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_up
+        style:
+          top: 45%
+          left: 49.3%
+          color: blue
+          font-weight: bold
+          font-size: clamp(10px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_up
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          top: 45%
+          left: 49.3%
+          color: blue
+          font-weight: bold
+          font-size: clamp(10px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_down
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_down
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_down
+        style:
+          left: 49.3%
+          top: 84%
+          color: blue
+          font-weight: bold
+          font-size: clamp(10px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_buffer_tank_temperature_down
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 49.3%
+          top: 84%
+          color: blue
+          font-weight: bold
+          font-size: clamp(10px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_firebox_temperature
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_firebox_temperature
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_firebox_temperature
+        style:
+          left: 10%
+          top: 93%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_firebox_temperature
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 10%
+          top: 93%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_flue_gas
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_flue_gas
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_flue_gas
+        style:
+          left: 4.5%
+          top: 4.5%
+          color: white
+          font-size: clamp(5px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_flue_gas
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 4.5%
+          top: 4.5%
+          color: white
+          font-size: clamp(5px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_lambda_sensor
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_lambda_sensor
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_lambda_sensor
+        style:
+          left: 20%
+          top: 4.5%
+          color: white
+          font-size: clamp(5px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+        suffix: " "
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_lambda_sensor
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- %"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 20%
+          top: 4.5%
+          color: white
+          font-size: clamp(5px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_outdoor_temperature
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_outdoor_temperature
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_outdoor_temperature
+        style:
+          left: 44%
+          top: 7.7%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_outdoor_temperature
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 44%
+          top: 7.7%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_mixer_temperature
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_mixer_temperature
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_mixer_temperature
+        style:
+          left: 28.5%
+          top: 78%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_mixer_temperature
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 28.5%
+          top: 78%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_primary
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_primary
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_air_flow_engine_primary
+        style:
+          left: 14%
+          top: 55.5%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_primary
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- %"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 14%
+          top: 55.5%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_secondary
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_secondary
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_air_flow_engine_secondary
+        style:
+          left: 13%
+          top: 66.5%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_air_flow_engine_secondary
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- %"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 13%
+          top: 66.5%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state_not: "0"
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state_not: unknown
+    elements:
+      - type: image
+        image: /local/centrometal/fan.gif
+        camera_view: live
+        style:
+          left: 11%
+          top: 31%
+          width: 9%
+          height: auto
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state: "0"
+    elements:
+      - type: image
+        image: /api/image/serve/93fe65792e75c1feeef2a17f3ff2e617/512x512
+        camera_view: auto
+        style:
+          left: 11%
+          top: 31%
+          width: 9%
+          height: auto
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_fan
+        style:
+          left: 11%
+          top: 43%
+          color: black
+          font-size: clamp(9px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_fan
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- rpm"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 11%
+          top: 43%
+          color: black
+          font-size: clamp(9px, 2vw, 11px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_glow
+        state: "1"
+    elements:
+      - type: image
+        entity: sensor.centrometal_biotec_l_glow
+        image: /local/centrometal/glow.png
+        style:
+          left: 11%
+          top: 80.1%
+          width: 12%
+          height: auto
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_pump
+        state: "1"
+    elements:
+      - type: image
+        image: /local/centrometal/pumpaokrece.gif
+        style:
+          left: 28.2%
+          top: 88.1%
+          width: 30px
+          height: 30px
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_state
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_state
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_boiler_state
+        style:
+          left: 94%
+          top: 81%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_state
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "--"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 94%
+          top: 81%
+          color: white
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: or
+        conditions:
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: S1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D4
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D4-1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D4-2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D4-3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D4-4
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D3-1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D3-2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D3-3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: D3-4
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: SP2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: SP2-1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: SP2-2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: SP2-3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: SP2-4
+    elements:
+      - type: image
+        image: /local/centrometal/playradi.gif
+        style:
+          left: 94%
+          top: 91%
+          width: clamp(16px, 3vw, 20px)
+          height: clamp(22px, 4vw, 30px)
+  - type: conditional
+    conditions:
+      - condition: or
+        conditions:
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: GLW1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: GLW2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: GLW3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: DIF1
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: DIF2
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: DIF3
+          - condition: state
+            entity: sensor.centrometal_biotec_l_boiler_state
+            state: DIF4
+    elements:
+      - type: image
+        image: /local/centrometal/pauza.png
+        style:
+          left: 94%
+          top: 91%
+          width: 5%
+          height: auto
+  - type: image
+    image: /local/centrometal/upperBoiler.png
+    style:
+      left: 11.2%
+      top: 11%
+      width: 22.5%
+      height: auto
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_temperature
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_temperature
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_boiler_temperature
+        style:
+          left: 12%
+          top: 18.2%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_boiler_temperature
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 12%
+          top: 18.2%
+          color: black
+          font-size: clamp(11px, 2vw, 13px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: image
+    image: /local/centrometal/senzor_vodoravni.png
+    style:
+      left: 14.5%
+      top: 10%
+      width: 4.5%
+      height: auto
+  - type: image
+    image: /local/centrometal/senzor_vodoravni_2.png
+    style:
+      left: 8.2%
+      top: 10%
+      width: 4.5%
+      height: auto
+  - type: image
+    image: /local/centrometal/dhw_part.png
+    style:
+      left: 72%
+      top: 70%
+      width: 25%
+      height: auto
+      transform: translate(-50%, -50%)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_domestic_hot_water
+        state_not: unavailable
+      - condition: state
+        entity: sensor.centrometal_biotec_l_domestic_hot_water
+        state_not: unknown
+    elements:
+      - type: state-label
+        entity: sensor.centrometal_biotec_l_domestic_hot_water
+        style:
+          left: 77.7%
+          top: 56%
+          color: blue
+          font-size: clamp(9px, 2vw, 12.2px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_domestic_hot_water
+        state: unavailable
+    elements:
+      - type: custom:hui-element
+        card_type: markdown
+        content: "-- °C"
+        card_mod:
+          style: |
+            ha-card {
+              background: none !important;
+              border: 0 !important;
+              box-shadow: none !important;
+              padding: 0 !important;
+              color: inherit !important;
+            }
+            ha-markdown {
+              padding: 0 !important;
+            }
+            ha-markdown p {
+              margin: 0 !important;
+              white-space: nowrap;
+              font: inherit;
+            }
+        style:
+          left: 77.7%
+          top: 56%
+          color: blue
+          font-size: clamp(9px, 2vw, 12.2px)
+          transform: translate(-50%, -50%)
+          font-weight: bold
+  - type: image
+    image: /local/centrometal/vanjska.png
+    card_mod:
+      style: |
+        @media (max-width: 600px) {
+          :host {
+            left: 52% !important;
+          }
+        }
+    style:
+      left: 50%
+      top: 10%
+      width: 7px
+      height: 30px
+  - type: image
+    image: /local/centrometal/senzor_vodoravni.png
+    style:
+      left: 30%
+      top: 83%
+      width: 4%
+      height: auto
+      transform: rotate(-90deg)
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.centrometal_biotec_l_second_pump
+        state: "1"
+    elements:
+      - type: image
+        image: /local/centrometal/pumpaokrece.gif
+        style:
+          left: 64.5%
+          top: 67%
+          width: 33px
+          height: 33px
